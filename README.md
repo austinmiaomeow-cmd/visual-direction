@@ -1,0 +1,61 @@
+![Visual Direction · 视觉导演。橙色琴弦托住音箱，穿过纸雕耳朵，最后落成金属声环。](docs/visual-direction.jpg)
+
+# Visual Direction · 视觉导演
+
+**给 Codex 的中文视觉设计 Skill，覆盖网页与 App、产品图、封面和短视频。** 它会根据主题选择构图、材质、字体和配乐，并给出能在成品上检查的细节。
+
+拿上面的《潮声》举例。做产品图时，把音箱挂绳拉成一组琴弦。做封面时，橙线钻进层叠的纸耳。到了短片，金属环转到最窄的一刻，只剩一根线和一下轻响。下一拍低音回来，圆环重新展开。
+
+[安装](#安装) · [试一条提示词](#试一条提示词) · [阅读技能](visual-direction/SKILL.md) · [看声画案例](visual-direction/references/rhythm-sources.md)
+
+## 安装
+
+把下面这句发给 Codex。
+
+```text
+请用 $skill-installer 安装 https://github.com/austinmiaomeow-cmd/visual-direction/tree/main/visual-direction
+```
+
+也可以[下载仓库 ZIP](https://github.com/austinmiaomeow-cmd/visual-direction/archive/refs/heads/main.zip)，把解压后含有 `SKILL.md` 的内层 `visual-direction` 文件夹放进 `~/.agents/skills/`。仅供单个项目使用时，放进项目的 `.agents/skills/`。两种安装方式选一种即可。
+
+在 Codex 输入 `$visual-direction` 检查是否可选。若未出现，重启 Codex 后重试。技能支持按任务自动匹配，想指定使用时直接点名。详见 [Codex 官方技能文档](https://developers.openai.com/codex/skills/)。
+
+## 试一条提示词
+
+**做一个能听出差别的网页**
+
+> 用 $visual-direction 做一个耳机试听页。首屏只有一副耳机，点选两种听感时保持同一播放进度。先把手机端做通，保留键盘操作和减弱动态模式。缺少真实试听素材时标清演示音频。
+
+**让材料参与构图**
+
+> 用 $visual-direction 为《回声》做一张竖版播客封面。只用纸、一道光和一个标题，把声音的回返做成看得见的层次。试排两种不同的字，缩到 160 像素宽再选。
+
+**把动作落在声音上**
+
+> 用 $visual-direction 给这段产品片重剪前 12 秒。先听音乐，选出最值得强调的三个动作。接触之前留出蓄力，重音落在接触那一帧。保留一段完整运镜，导出后带声和静音各看一次。
+
+## 里面有什么
+
+| 要做的事 | 可以先读 |
+| --- | --- |
+| 从参考里找出值得复用的手法 | [审美判断](visual-direction/references/taste.md) · [设计与摄影资料](visual-direction/references/sources.md) |
+| 选择配色、材质、构图和双语字体 | [画面与字](visual-direction/references/frame.md) · [字体实排](visual-direction/references/type.md) · [四组配色](visual-direction/assets/palettes.json) |
+| 设计落地页、工具、表单、图表与交互 | [前端与交互](visual-direction/references/interface.md) |
+| 做主图、海报、封面和多比例版本 | [图像与版式](visual-direction/references/stills.md) |
+| 规划运镜、转场、配乐、留白和卡点 | [镜头与时间](visual-direction/references/motion.md) · [声画节奏](visual-direction/references/rhythm.md) · [11 条 TikTok 片段和工作室案例](visual-direction/references/rhythm-sources.md) |
+
+Skill 提供设计方法和检查步骤。生成图片、视频、音乐或运行前端项目，需要当前环境具备相应工具。案例只收录公开链接与分析，没有打包第三方音视频。
+
+## 可选的本地检查
+
+进入含有 `SKILL.md` 的目录后执行。把 `clip.mp4` 换成自己的文件名，时间单位为秒。
+
+```sh
+python3 scripts/contrast.py assets/palettes.json
+python3 scripts/motion_check.py clip.mp4 --fps 60
+python3 scripts/accents.py clip.mp4 2 4 6 7.467 8 10
+```
+
+- **配色**只用 Python 标准库，按指定门槛计算不透明纯色之间的对比度。
+- **画面**需要 FFmpeg 或 Python 包 `imageio-ffmpeg`，列出相邻采样帧亮度变化较大的位置，方便回看。
+- **声音**额外需要 NumPy，适用于 180 秒以内的片段。脚本寻找指定时间附近的声音起点，按解码音轨首样本计时。正偏差表示声音较晚。它不识别画面动作，最终仍要合起来听和看。

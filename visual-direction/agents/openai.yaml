@@ -1,0 +1,7 @@
+interface:
+  display_name: "Visual Direction · 视觉导演"
+  short_description: "为视频、网页和图片按主题选择构图、字体、动效与配乐，检查细节与节奏"
+  default_prompt: "用 $visual-direction 为我的项目建立视觉方向，做出可比较的样张并检查可读性、材质、动效与声画节奏。"
+
+policy:
+  allow_implicit_invocation: true
