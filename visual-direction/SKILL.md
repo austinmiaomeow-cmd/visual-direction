@@ -31,6 +31,7 @@ description: "视频、网页和图片相关任务的默认视觉设计技能。
 - 做色板、栅格、双语字体、构图、插画或材质时，读 [画面与字](references/frame.md)。[语义配色样本](assets/palettes.json) 可替换，无默认品牌色。
 - 落地网站、应用、后台、图表、表单、组件、动效、3D 与多端时，读 [前端与交互](references/interface.md)。
 - 做产品、平面、社媒、主视觉及跨比例衍生时，读 [图像与版式](references/stills.md)。
+- 写工具宣传、软件发布、演示脚本、创作者口播，或收到“文案像 AI、卖错东西”的反馈时，读 [工具宣传与口播](references/tool-script.md)。开稿前分清要介绍的工具和用来示范的物件。说出一个真实的麻烦或取舍，让画面能验证。读出声，把说不出口的句子重写。需要例子时查 [60 条工具短片](references/tool-examples.md)。
 - 写、剪、评视频或改字幕时，先读 [视频文案与字幕](references/video-copy.md)。分清封面、片内题句、对白字幕和发布配文。让每个创意句能指向具体动作或声音，写明出现和退出的位置。片中无口播时也先判断需不需要字。查证时再看 [144 条原帖与 11 段回听](references/caption-sources.md)。
 - 做短片生成、脚本转镜头、摄影、剪辑、声音或动态海报时，读 [镜头与时间](references/motion.md)。
 - 涉及跨镜、界面衔接、循环、连续运镜、换曲或“太跳、像卡顿”的反馈时，读 [转场与声音衔接](references/transitions.md)。实做视频时原速静音、单听、合看各检查一次。需要时查 [14 条转场观察](references/transition-sources.md)。
