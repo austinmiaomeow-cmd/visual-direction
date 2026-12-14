@@ -34,6 +34,10 @@
 
 > 用 $visual-direction 给这段产品片重剪前 12 秒。先听音乐，选出最值得强调的三个动作。接触之前留出蓄力，重音落在接触那一帧。保留一段完整运镜，导出后带声和静音各看一次。
 
+**给视频写一句值得留在画面里的话**
+
+> 用 $visual-direction 重写这支产品片。先把你看到的关键动作告诉我，试一版把题句放在动作前，另一版只留发布配文。两版共用画面和配乐。有人说话就保留完整可读的字幕。
+
 ## 里面有什么
 
 | 要做的事 | 可以先读 |
@@ -42,6 +46,7 @@
 | 选择配色、材质、构图和双语字体 | [画面与字](visual-direction/references/frame.md) · [字体实排](visual-direction/references/type.md) · [四组配色](visual-direction/assets/palettes.json) |
 | 设计落地页、工具、表单、图表与交互 | [前端与交互](visual-direction/references/interface.md) |
 | 做主图、海报、封面和多比例版本 | [图像与版式](visual-direction/references/stills.md) |
+| 写开场、对白、字幕与发布配文 | [视频文案与字幕](visual-direction/references/video-copy.md) · [144 条 TikTok 原帖与 11 段回听](visual-direction/references/caption-sources.md) |
 | 规划运镜、转场、配乐、留白和卡点 | [镜头与时间](visual-direction/references/motion.md) · [声画节奏](visual-direction/references/rhythm.md) · [11 条 TikTok 片段和工作室案例](visual-direction/references/rhythm-sources.md) |
 
 Skill 提供设计方法和检查步骤。生成图片、视频、音乐或运行前端项目，需要当前环境具备相应工具。案例只收录公开链接与分析，没有打包第三方音视频。
@@ -52,16 +57,22 @@ Skill 提供设计方法和检查步骤。生成图片、视频、音乐或运�
 
 [转场与声音衔接](visual-direction/references/transitions.md) · [14 条 TikTok 转场观察与原帖](visual-direction/references/transition-sources.md)
 
+## 字幕什么时候该退
+
+《潮声》开头可以只排两行。「音箱拿走。」接着补一句「挂绳留下。」纸耳、网页和声环接下来都带着这根橙线。环收成一线时，留给人自己认出来。做幕后教学时，可以把同一句换成具体操作，把成片和制作过程安排在两个不同的阅读时段。
+
 ## 可选的本地检查
 
 进入含有 `SKILL.md` 的目录后执行。把 `clip.mp4` 换成自己的文件名，时间单位为秒。
 
 ```sh
+python3 scripts/captions.py captions.srt
 python3 scripts/contrast.py assets/palettes.json
 python3 scripts/motion_check.py clip.mp4 --fps 60
 python3 scripts/accents.py clip.mp4 2 4 6 7.467 8 10
 ```
 
+- **字幕**只用 Python 标准库，检查 UTF-8 SRT 或 WebVTT 的时码、重叠、断行及阅读压力。替换为自己的字幕文件。阈值可调，发现待复核项返回 1。
 - **配色**只用 Python 标准库，按指定门槛计算不透明纯色之间的对比度。
 - **画面**需要 FFmpeg 或 Python 包 `imageio-ffmpeg`，列出相邻采样帧亮度变化较大的位置，方便回看。
 - **声音**额外需要 NumPy，适用于 180 秒以内的片段。脚本寻找指定时间附近的声音起点，按解码音轨首样本计时。正偏差表示声音较晚。它不识别画面动作，最终仍要合起来听和看。
