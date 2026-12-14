@@ -4,7 +4,7 @@
 
 **给 Codex 的中文视觉设计 Skill，覆盖网页与 App、产品图、封面和短视频。** 它会根据主题选择构图、材质、字体和配乐，并给出能在成品上检查的细节。
 
-拿上面的《潮声》举例。做产品图时，把音箱挂绳拉成一组琴弦。做封面时，橙线钻进层叠的纸耳。到了短片，金属环转到最窄的一刻，只剩一根线和一下轻响。下一拍低音回来，圆环重新展开。
+两张歌单都叫《凌晨两点》。一张给关了灯想睡的人，一张给刚进舞池的人。前一张的月亮映在水里，歌名很小。后一张把镜球和大字排满了整张封面。点播放之前，听众就能挑出自己想听的那张。Visual Direction 帮 Codex 做的就是这种选择。
 
 [安装](#安装) · [试一条提示词](#试一条提示词) · [阅读技能](visual-direction/SKILL.md) · [看声画案例](visual-direction/references/rhythm-sources.md)
 
@@ -59,7 +59,9 @@ Skill 提供设计方法和检查步骤。生成图片、视频、音乐或运�
 
 ## 怎么把工具拍清楚
 
-宣传一个设计 Skill，可以直接翻到它写转场的那页。里面有一节叫「先试不切」。让观众看播放器上的字和按钮退掉，那个圈还在原地转。这样，片中的样例就解释了这条建议。
+先把故事讲给没看过项目的人听。这个人想做什么？哪里难？用了工具以后，哪一步有了办法？等这些问题讲清楚，再决定哪里拍操作，哪里让人看成品。
+
+[按 Story Ladder 写故事和分镜](visual-direction/references/story.md) · [七条 TikTok 短片拆解](visual-direction/references/story-examples.md)
 
 [给软件和 Skill 写口播](visual-direction/references/tool-script.md) · [60 条 TikTok 工具片与 23 段开场回听](visual-direction/references/tool-examples.md)
 
