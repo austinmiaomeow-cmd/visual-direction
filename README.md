@@ -46,6 +46,12 @@
 
 Skill 提供设计方法和检查步骤。生成图片、视频、音乐或运行前端项目，需要当前环境具备相应工具。案例只收录公开链接与分析，没有打包第三方音视频。
 
+## 两个镜头怎样接得顺
+
+把相邻几帧的跟踪点记下来。假设它依次移动到 100、108、116、124，下一个镜头又从 124 起步。两张画面对上了，动作却多停了一帧。先试从 132 接入，再回到原速看。音乐也一样，同一段旋律可以换一种配器继续走。
+
+[转场与声音衔接](visual-direction/references/transitions.md) · [14 条 TikTok 转场观察与原帖](visual-direction/references/transition-sources.md)
+
 ## 可选的本地检查
 
 进入含有 `SKILL.md` 的目录后执行。把 `clip.mp4` 换成自己的文件名，时间单位为秒。
@@ -59,3 +65,4 @@ python3 scripts/accents.py clip.mp4 2 4 6 7.467 8 10
 - **配色**只用 Python 标准库，按指定门槛计算不透明纯色之间的对比度。
 - **画面**需要 FFmpeg 或 Python 包 `imageio-ffmpeg`，列出相邻采样帧亮度变化较大的位置，方便回看。
 - **声音**额外需要 NumPy，适用于 180 秒以内的片段。脚本寻找指定时间附近的声音起点，按解码音轨首样本计时。正偏差表示声音较晚。它不识别画面动作，最终仍要合起来听和看。
+- **运动轨迹**只用 Python 标准库。已有逐帧坐标时，用 `python3 scripts/continuity.py track.csv 120` 比较切点前后的位移、转向和大小变化。[示例与输入格式](visual-direction/references/transitions.md#可选的轨迹检查)。
