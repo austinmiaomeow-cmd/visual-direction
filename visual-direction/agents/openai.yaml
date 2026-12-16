@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual Direction · 视觉导演"
+  short_description: "按观看目的自动选一个风格包，制作并实测网页、海报、产品图、短片与动效"
+  default_prompt: "用 $visual-direction 根据受众与目的选一个风格包，完成本次作品并按实际观看尺寸验收。"
+policy:
+  allow_implicit_invocation: true
