@@ -2,6 +2,9 @@
 Requires numpy and ffmpeg. Local decoding only. This is not a beat, sync or quality score.
 """
 import argparse,json,math,os,subprocess
+import sys
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
 from motion_check import ffmpeg
 def get_events(path, marks, window=0.12):
     import numpy as np

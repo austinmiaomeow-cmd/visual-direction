@@ -1,6 +1,0 @@
-[
- {"name":"炭墨","colors":{"surface":"#12151A","text":"#FCF4E3","secondary":"#C0C6CE","action":"#FF7947","onAction":"#15201D","edge":"#838B97"},"pairs":[["text","surface",4.5],["secondary","surface",4.5],["onAction","action",4.5],["edge","surface",3]]},
- {"name":"冰蓝与银","colors":{"surface":"#DBE8EE","text":"#102536","secondary":"#3C5564","action":"#193B52","onAction":"#F5FAFF","edge":"#607783","signal":"#C23413"},"pairs":[["text","surface",4.5],["secondary","surface",4.5],["onAction","action",4.5],["edge","surface",3],["signal","surface",3]]},
- {"name":"套色印刷","colors":{"surface":"#FBE7C1","text":"#151717","secondary":"#594739","action":"#A5280E","onAction":"#FFF7EF","edge":"#8B6546","decor":"#F63B14"},"pairs":[["text","surface",4.5],["secondary","surface",4.5],["onAction","action",4.5],["edge","surface",3]]},
- {"name":"资料与操作","colors":{"surface":"#F7F8FA","text":"#192027","secondary":"#4B586B","action":"#2449B9","onAction":"#FFFFFF","edge":"#77808F","error":"#AC2137","success":"#116341"},"pairs":[["text","surface",4.5],["secondary","surface",4.5],["onAction","action",4.5],["edge","surface",3],["error","surface",4.5],["success","surface",4.5]]}
-]
